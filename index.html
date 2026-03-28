@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>JIT - نظام إدارة الموارد البشرية الشامل</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#badd28", // Lime green
+                        "primary-hover": "#a3c220",
+                        "jit-base": "#004743",      // Main Background - Deep Teal
+                        "jit-dark": "#003835",      // Darker sections for contrast
+                        "jit-card": "#005c57",      // Slightly lighter background for cards
+                        "text-main": "#ffffff",     // Light text for dark background
+                        "text-muted": "#d1d5db",    // Gray 300 for secondary text
+                        "border-color": "rgba(255,255,255,0.1)",
+                    },
+                    fontFamily: {
+                        display: ["Cairo", "sans-serif"],
+                        body: ["Cairo", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #003835;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #badd28;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3c220;
+        }
+
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .pattern-dots {
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-jit-base text-text-main transition-colors duration-300">
+    <div
+        class="bg-black/40 border-b border-white/5 text-xs py-2 px-4 md:px-12 flex justify-between items-center text-gray-300">
+        <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1"><span class="material-icons text-sm text-primary">phone</span> اتصل
+                بنا: 966-11-234-5678+</span>
+            <span class="flex items-center gap-1 hidden sm:flex"><span
+                    class="material-icons text-sm text-primary">email</span> info@jit-hr.com</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <a class="hover:text-primary transition" href="#">وظائف</a>
+            <a class="hover:text-primary transition" href="#">الأخبار</a>
+        </div>
+    </div>
+    <nav class="sticky top-0 z-50 bg-jit-base/95 backdrop-blur-sm border-b border-white/10 shadow-lg">
+        <div class="container mx-auto px-4 md:px-12 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="favicon.png" height="50px" width="50px">
+                <!-- <div class="bg-primary w-10 h-10 rounded flex items-center justify-center font-bold text-black text-xl">
+                    JIT</div> -->
+                <span class="text-2xl font-bold tracking-tight text-white">الموارد البشرية</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-semibold text-sm text-white">
+                <a class="text-primary" href="#">الرئيسية</a>
+                <a class="hover:text-primary transition" href="#services">خدماتنا</a>
+                <a class="hover:text-primary transition" href="#process">آلية العمل</a>
+                <a class="hover:text-primary transition" href="#testimonials">قصص النجاح</a>
+                <a class="hover:text-primary transition" href="#blog">المعرفة</a>
+                <a class="hover:text-primary transition" href="#contact">اتصل بنا</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="text-white hover:text-primary transition">
+                    <span class="material-icons">search</span>
+                </button>
+                <a class="bg-primary hover:bg-primary-hover text-black font-bold py-2 px-6 rounded shadow-lg transition transform hover:-translate-y-0.5 hidden sm:block"
+                    href="#">
+                    احجز الآن
+                </a>
+                <button class="md:hidden text-2xl text-white">
+                    <span class="material-icons">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <header class="relative h-[600px] md:h-[750px] flex items-center">
+        <div class="absolute inset-0 z-0">
+            <img alt="Corporate Team Meeting" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX9SwFOxYK-G6v6XrEjKFztr4xuZmSETezCvNKvHHHfmhFNkwsEVDorboqtMZ_RAFqW4XzY0RXZROly7fpZqQyQnYPdeyU1F92Xh7EgJjpii-IP1kdf5w38df8kK27Afrge7zQIBcknqGyArHkcOAgWtobXY-ZQJOJJjQT5VUiKLwazSzSwTyASmkEuMWFdcefmz9wtzhp_buZLq0FT2Y5tEUUaaPq-6pkUXD0JDEDffY1JCq6RfYD7W9m33OcX3N8HKRRXv1BUFU" />
+            <div class="absolute inset-0 bg-jit-base/20 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div class="container mx-auto px-4 md:px-12 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="text-white">
+                <div class="inline-block bg-primary text-black text-xs font-bold px-3 py-1 rounded mb-4">نظام متكامل
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 text-shadow">
+                    بناء مستقبل <span class="text-primary">مرن</span> وقوى عاملة <span class="text-primary">عالية
+                        الأداء</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-8 text-gray-200 max-w-lg">
+                    نقدم في JIT استشارات وحلول تقنية متخصصة في الموارد البشرية لمساعدتك في بناء مؤسسة مرنة، ممتثلة،
+                    ومزدهرة.
+                </p>
+                <div class="flex gap-4">
+                    <a class="bg-primary hover:bg-primary-hover text-black font-bold py-3 px-8 rounded shadow-lg transition"
+                        href="#services">استكشف خدماتنا</a>
+                    <!-- <a class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold py-3 px-8 rounded shadow-lg transition"
+                        href="#">شاهد الفيديو</a> -->
+                </div>
+            </div>
+        </div>
+        <div
+            class="absolute bottom-0 left-0 right-0 z-20 container mx-auto px-4 md:px-12 transform translate-y-1/2 md:translate-y-0 md:mb-12">
+            <div
+                class="bg-jit-card rounded-xl shadow-2xl p-6 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 border-t-4 border-primary mx-4 md:mx-0">
+                <div class="text-center md:text-right md:border-l border-white/10 md:pl-8">
+                    <div class="text-4xl font-bold text-primary mb-1">+200</div>
+                    <div class="text-sm font-semibold text-white">عميل سعيد</div>
+                    <p class="text-xs text-text-muted mt-2">نخدم كبرى الشركات في المنطقة</p>
+                </div>
+                <div class="text-center md:text-right md:border-l border-white/10 md:pl-8">
+                    <div class="text-4xl font-bold text-primary mb-1">98%</div>
+                    <div class="text-sm font-semibold text-white">نسبة رضا</div>
+                    <p class="text-xs text-text-muted mt-2">بناءً على تقييمات العملاء السنوية</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-4xl font-bold text-primary mb-1">+15</div>
+                    <div class="text-sm font-semibold text-white">سنة خبرة</div>
+                    <p class="text-xs text-text-muted mt-2">في مجال استشارات الموارد البشرية</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="h-32 md:h-12"></div>
+    <section class="py-20 px-4 md:px-12 container mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="text-sm font-bold text-primary mb-2 tracking-wider">نحن نؤمن بأن</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">رأس المال البشري هو <span
+                        class="text-primary underline decoration-4 decoration-primary/30 underline-offset-4">جوهر
+                        النجاح</span></h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-white">مهمتنا</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            تمكين المؤسسات من بناء ثقافات عمل مرنة ومتوافقة وعالية الأداء تدفع النمو المستدام ورضا
+                            الموظفين من خلال حلول تقنية متقدمة.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-white">قيمنا الأساسية</h3>
+                        <ul class="grid grid-cols-2 gap-2 text-text-muted">
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-primary rounded-full"></span>
+                                الشراكة</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-primary rounded-full"></span>
+                                الابتكار</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-primary rounded-full"></span>
+                                النزاهة</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-primary rounded-full"></span>
+                                التميز</li>
+                        </ul>
+                    </div>
+                </div>
+                <button
+                    class="mt-8 bg-jit-card border border-white/10 text-white hover:bg-primary hover:text-black hover:border-primary transition font-bold py-3 px-8 rounded">
+                    تعرف علينا أكثر
+                </button>
+            </div>
+            <div class="relative grid grid-cols-2 gap-4">
+                <img alt="Office discussion"
+                    class="rounded-lg shadow-lg w-full h-64 object-cover transform translate-y-8 border-2 border-white/5"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8GIzNmDFJ6TCAUKiFPN0SQvkbRY9vXSig7U6DOjwGNThwhAkF8hFjS9UqqE1LkDZuvp6xj5jgCbcCShpLHjzzWN0Kbc246Jnv8i9l_fBHKFspDA7wpIEUrB13OEVpIHCeEHDhCgVJ3mvsy0cWo4ULP8JTkaGIAlt1hdyNPgq0Z3k4gUHWmzUhRPT439wDGF0zBPIqaBKK0Sne3gsqJQCkULQ6UaZD2_kuVLvKoPz8DpH9qrPDaBoIVpjHKaXYhvotoaBNWrQPefc" />
+                <img alt="Modern workplace"
+                    class="rounded-lg shadow-lg w-full h-64 object-cover border-2 border-white/5"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj_oUapPQ0o9v0tjZWsxSvmxzAuUa5poIQyQ24Eyiy7p4Rd79JjWxfUty4ekFLr1wYv_8xpCwyRHk-CmNH0tbLyWr513CqKIrNSloNKntzxaK_AeVBJTch4LrtdEp5qCe6E_M-47_2JxgHHb-z19cTwitpVmPPDpsvOiqAFWQDKErfg9qZkCuLCgRFiA340REnUE8Mz-ULJgAYGFltnsaIDRc_W2pyDL9YVuAqrsUuQqyPRzYsuxMHEVVCYLJ_cBotNSqM0D-MzHY" />
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 pattern-dots opacity-20"></div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-green-50" id="services">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-16">
+                <div class="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary font-bold text-xs mb-4">
+                    خدماتنا</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-black">حلول شاملة <span class="text-primary">من البداية
+                        إلى النهاية</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div
+                    class="bg-jit-card rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden flex flex-col md:flex-row group border border-white/5">
+                    <div class="w-full md:w-2/5 overflow-hidden">
+                        <img alt="Recruitment"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEEahaPQAT4dXdDxaDUpVYakmIUj5EkLBIXODVZoQmS1bGb5LPin-qWBETCBvvJ_r_T_K6OUKFKAARRjszJFtjsacJwRrjYNyxlLDSb0mWrncEchxZ5wVaHUBdeBjf9EZfgYq1Xvgz9c0gV1z1rXvRpwkoyQdlEL2mdbODbI7w41a76WRPIo3FVs9tg1FQnpwpZ2wU23lZILKhhCNDJX20UC4VjC3rFy9-sxoIMCNul6SwV15nwpiBx3omSM0GkCr4XbqqeIyu7gM" />
+                    </div>
+                    <div class="p-6 md:p-8 flex-1">
+                        <h3 class="text-xl font-bold mb-3 text-white">استقطاب المواهب</h3>
+                        <p class="text-sm text-text-muted mb-4">
+                            اجذب وقم بتعيين المواهب المناسبة من خلال استراتيجيات التوظيف الشاملة لدينا من التطوير حتى
+                            الاختيار النهائي.
+                        </p>
+                        <ul class="text-xs text-text-muted space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> تطوير الوصف الوظيفي
+                            </li>
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> فحص المرشحين
+                                والتقييم</li>
+                        </ul>
+                        <a class="text-sm font-bold border border-white/20 text-white px-4 py-2 rounded hover:bg-primary hover:border-primary hover:text-black transition inline-block"
+                            href="#">اقرأ المزيد</a>
+                    </div>
+                </div>
+                <div
+                    class="bg-jit-card rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden flex flex-col md:flex-row group border border-white/5">
+                    <div class="w-full md:w-2/5 overflow-hidden">
+                        <img alt="Compliance"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz9aLmhOoRcr3evGMI6aujtfYmCb87U-ZpQ4LQWZEfCqB4lNuhqldRhB1MkYs7t16aOJwSf2OOijGGsS4Oe-ReeDDml9C41VbuXCBVzS_W-FOuB6qHm5sv0N1oZ9JQ3mZKkmW1U3C_69UZB8QVuugAGmwscxwADm8QtNwO888T4yOqfZA0Qi_pCY9pjaVf9fRtSQJQcycv5UsyjqF77m8w7qUGk0OBEyjZB6tNdJKzFzIpFkZvQdEOIYA2WENAyArEQivw-ko_coE" />
+                    </div>
+                    <div class="p-6 md:p-8 flex-1">
+                        <h3 class="text-xl font-bold mb-3 text-white">الامتثال للموارد البشرية</h3>
+                        <p class="text-sm text-text-muted mb-4">
+                            ابق متوافقًا مع اللوائح المتغيرة باستمرار. يضمن خبراؤنا أن تحمي سياساتك الموظفين والمنظمة.
+                        </p>
+                        <ul class="text-xs text-text-muted space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> تطوير السياسات
+                                والمراجعة</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> تدقيق الامتثال
+                                التنظيمي</li>
+                        </ul>
+                        <a class="text-sm font-bold border border-white/20 text-white px-4 py-2 rounded hover:bg-primary hover:border-primary hover:text-black transition inline-block"
+                            href="#">اقرأ المزيد</a>
+                    </div>
+                </div>
+                <div
+                    class="bg-jit-card rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden flex flex-col md:flex-row group border border-white/5">
+                    <div class="w-full md:w-2/5 overflow-hidden">
+                        <img alt="Organizational Development"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHDpOFauhp0H04xfBt8wJO8xtRHT6c_kx5Ow4bi-D5qRu_RETmU7IhK_A7tCe5UVAkr0oKL-deKFZLAzKcI-AvEEgOfCcWn-DrTR_a9_69zFOTNmKWFtK3SHRqs_bdgNP4_BQAP-OnYOafgBy5cOhz3LavLkv92lz7TcN6CRgXA0znrAnmUQbu7gRtjBOds-Up_ePnm1tRk1xdRThefcd8ALmMXlYHOTHxy3MuLlLo4wbSsEZkTHt9cs0rLJSt1ZT078v2lbUGRL4" />
+                    </div>
+                    <div class="p-6 md:p-8 flex-1">
+                        <h3 class="text-xl font-bold mb-3 text-white">التطوير التنظيمي</h3>
+                        <p class="text-sm text-text-muted mb-4">
+                            تصميم وتنفيذ الهياكل والعمليات التي تحسن الكفاءة والتواصل والنمو الشامل.
+                        </p>
+                        <ul class="text-xs text-text-muted space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> تصميم الهيكل
+                                التنظيمي</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> إدارة التغيير</li>
+                        </ul>
+                        <a class="text-sm font-bold border border-white/20 text-white px-4 py-2 rounded hover:bg-primary hover:border-primary hover:text-black transition inline-block"
+                            href="#">اقرأ المزيد</a>
+                    </div>
+                </div>
+                <div
+                    class="bg-jit-card rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden flex flex-col md:flex-row group border border-white/5">
+                    <div class="w-full md:w-2/5 overflow-hidden">
+                        <img alt="Training"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcUNvLZZJziIXYx9WyQrgwCf00Uwd3qwMtmZu5j8QEKgPcYH5N04Jh7L3XLILZyU4xhAyqg8_2fNpMw83jry45FPHdUDJn4oOFALBsZT5dPTPliIQ9UzNxEGsiBBPVUKsJUHQo70f4DStRJExKJJ-b5sYOjwxm0ofpMokbRf_33NxljbtZ15OATEM--1PgzJcUNDA8TuTdeVgbR3XSWiKA6en6_Gf7lblwB_dWNw07Lti_ahj-erHsig5NbNMGsQvNn3DD_yzY0rA" />
+                    </div>
+                    <div class="p-6 md:p-8 flex-1">
+                        <h3 class="text-xl font-bold mb-3 text-white">التدريب والتطوير</h3>
+                        <p class="text-sm text-text-muted mb-4">
+                            طور مهارات فريقك من خلال برامج التدريب المخصصة التي تعزز الأداء والمشاركة والنمو الوظيفي.
+                        </p>
+                        <ul class="text-xs text-text-muted space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> ورش عمل المهارات
+                            </li>
+                            <li class="flex items-center gap-2"><span
+                                    class="text-primary material-icons text-sm">check_circle</span> برامج القيادة</li>
+                        </ul>
+                        <a class="text-sm font-bold border border-white/20 text-white px-4 py-2 rounded hover:bg-primary hover:border-primary hover:text-black transition inline-block"
+                            href="#">اقرأ المزيد</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a class="bg-primary hover:bg-primary-hover text-black font-bold py-3 px-8 rounded-full shadow-lg transition"
+                    href="#">استكشف جميع حلول الموارد البشرية</a>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-jit-base" id="process">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-16">
+                <div class="inline-block px-3 py-1 rounded bg-white/10 text-xs font-bold mb-4 text-primary">آلية العمل
+                </div>
+                <h2 class="text-3xl font-bold text-white">رحلة النجاح المشترك</h2>
+            </div>
+            <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="hidden md:block absolute top-10 left-0 right-0 h-0.5 bg-white/10 z-0 mx-16"></div>
+                <div class="relative z-10 text-center">
+                    <div
+                        class="w-20 h-20 mx-auto bg-jit-card border-4 border-primary rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-lg text-white">
+                        01</div>
+                    <h3 class="text-lg font-bold mb-3 text-white">الاكتشاف والتقييم</h3>
+                    <p class="text-sm text-text-muted">نبدأ بفهم عميق لعملك وتحدياتك وهيكلك الحالي من خلال التحليل
+                        الشامل.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div
+                        class="w-20 h-20 mx-auto bg-jit-card border-4 border-white/10 rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-sm hover:border-primary transition duration-300 text-white">
+                        02</div>
+                    <h3 class="text-lg font-bold mb-3 text-white">تطوير الاستراتيجية</h3>
+                    <p class="text-sm text-text-muted">نقوم بإنشاء استراتيجية مخصصة للموارد البشرية مع أهداف وجداول
+                        زمنية ومقاييس نجاح واضحة.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div
+                        class="w-20 h-20 mx-auto bg-jit-card border-4 border-white/10 rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-sm hover:border-primary transition duration-300 text-white">
+                        03</div>
+                    <h3 class="text-lg font-bold mb-3 text-white">التنفيذ</h3>
+                    <p class="text-sm text-text-muted">يعمل فريقنا جنبًا إلى جنب مع فريقك لتنفيذ البرامج التي تدفع
+                        الأداء والمشاركة والنمو.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div
+                        class="w-20 h-20 mx-auto bg-jit-card border-4 border-white/10 rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-sm hover:border-primary transition duration-300 text-white">
+                        04</div>
+                    <h3 class="text-lg font-bold mb-3 text-white">التقييم والتحسين</h3>
+                    <p class="text-sm text-text-muted">نقيس النتائج، ونجمع التعليقات، ونحسن العمليات لضمان التحسين
+                        المستمر.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-7">
+                    <div class="text-md font-bold text-primary mb-5">لماذا تختار JIT</div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gray-900">موثوق بنا من قبل <span
+                            class="text-primary">قادة الصناعة</span></h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded bg-white/10 shadow flex items-center justify-center text-primary">
+                                <span class="material-icons">settings_suggest</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-gray-900">حلول مخصصة</h4>
+                                <p class="text-md text-gray-900 leading-relaxed">نحن لا نؤمن بالمقاس الواحد الذي يناسب
+                                    الجميع. كل حل مخصص لتحديات عملك الفريدة وثقافتك.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded bg-white/10 shadow flex items-center justify-center text-primary">
+                                <span class="material-icons">people</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-gray-900">فريق خبراء</h4>
+                                <p class="text-md text-gray-900 leading-relaxed">مستشارونا هم محترفون ذوو خبرة في
+                                    الموارد البشرية بمتوسط أكثر من 15 عامًا من الخبرة عبر مختلف الصناعات.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded bg-white/10 shadow flex items-center justify-center text-primary">
+                                <span class="material-icons">trending_up</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-gray-900">نتائج قابلة للقياس</h4>
+                                <p class="text-md text-gray-900 leading-relaxed">نحن نركز على تقديم نتائج ملموسة
+                                    بمقاييس واضحة لتتبع التقدم وإظهار العائد على الاستثمار.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded bg-white/10 shadow flex items-center justify-center text-primary">
+                                <span class="material-icons">handshake</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-gray-900">نموذج الشراكة</h4>
+                                <p class="text-md text-gray-900 leading-relaxed">نحن نعمل كامتداد لفريقك، ونبني علاقات
+                                    طويلة الأمد تركز على نجاحك المستدام.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <img alt="Consultant" class="w-full h-auto rounded-xl shadow-2xl border-4 border-white/5"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDXHXw4CrGC_jEt5weP5dDVcId0nBaBy0W3XwgV9Z0MT_w4EFCwrpNou_7eCbCWp4lxBVJrFfGKa9-LW_gfS09UvvMw2Mg2ySIsQgA-JQiy8l5STLZkaf85WmUdFBUhV6EUYky_T13kl1Hwn4SAN53glKZRE0gDjl7-DN4IZIuB5WXCvW3Z060_x8qct1vde8F462-KoTL-L8ZnK4e-ipywlat2nWvn00bWD3xc6NNzAXtoSXkLfo7ygE8WnOQZQrqLq7rNa4lXd0" />
+                    <div
+                        class="absolute bottom-6 right-6 left-6 bg-primary/95 backdrop-blur text-black p-6 rounded-lg shadow-lg">
+                        <p class="font-bold text-sm leading-relaxed mb-3">
+                            "لم يعد الموارد البشرية مجرد إدارة، بل يتعلق بالنمو والثقافة والتأثير. في JIT، نساعد الشركات
+                            على تحويل استراتيجية أفرادها إلى أقوى ميزة تنافسية لها."
+                        </p>
+                        <p class="text-xs font-semibold uppercase tracking-wider">- احمد العطاس مؤسس JIT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-jit-base">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-16">
+                <div class="inline-block px-3 py-1 rounded bg-white/10 text-xs font-bold mb-4 text-primary">قصص النجاح
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">اكتشف كيف <span class="text-primary">صنعنا
+                        الفرق</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div
+                    class="relative group h-80 rounded-xl overflow-hidden shadow-lg cursor-pointer border border-white/10">
+                    <img alt="Meeting" class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHlLbH8Dy3GHgHcjJIpe-5yzwns0q_yIEjoML3abhmbubtvsfpDqf8rIj_Uvf3OSk58oheOJ1fDbbymHnFkHVmUCql_-2Qm2tziNNYC-ceBdKyQTwYAC7yZ4UQ9rGzN7Zc3Q-xDZk99kHOW21XOotu3lLqPIwrzpAiuhAJAIA-lwKAa1wNY5_uQbffw5pGh2Q5-WQozW0lZCNZC1epGDZ9ip6-ZGvCG0SV1_Fc0HkgC_DiQj2aiIF4pfIM5_N7nvbklN_rTpIhUrM" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-jit-base via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-8 w-full">
+                        <h3 class="text-white text-xl font-bold mb-2">تقليل معدل دوران الموظفين بنسبة 45% في تك-جروث
+                        </h3>
+                        <p class="text-gray-300 text-sm">كيف ساهمت جهود الاحتفاظ الاستراتيجية في إعادة تشكيل ثقافة
+                            الشركة وتحسين مقاييس الاحتفاظ.</p>
+                    </div>
+                </div>
+                <div
+                    class="relative group h-80 rounded-xl overflow-hidden shadow-lg cursor-pointer border border-white/10">
+                    <div class="absolute top-4 right-4 bg-primary text-black text-xs font-bold px-3 py-1 rounded z-20">
+                        دراسة حالة</div>
+                    <img alt="Executive"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgc9X3jsjmVVRwkco6VHr3MbPr3CfoMSjp9rAlUlcKgebdk1rHUQs5_YiwlpXxX1dXHEx23FP0SlN7lrfuBtDLEifqqXufUOE6a3tX2wF4OKJwW66oIXhzh4bOASbfbZe_T0Un_D8bJErd19o_HL7ASrZ56HutVll7qhzQeFIt4aCTFEEwDmHdcvgbmzgPqhfVYNqwxG_UMIO3k3gJGtB8aZ7zn6LfvggwTOt3BmyihssWDLiPnEcMDv5GhLnNH_-90_Bv6S9a59o" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-jit-base via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-8 w-full">
+                        <h3 class="text-white text-xl font-bold mb-2">تجنب 500 ألف دولار في دعاوى قضائية محتملة</h3>
+                        <p class="text-gray-300 text-sm">كشف تدقيقنا عن نقاط ضعف في الموارد البشرية مبكرًا، مما يحمي
+                            الشركة من الأضرار القانونية والسمعة.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                <div class="bg-jit-card p-6 rounded-xl border-t-4 border-primary shadow hover:shadow-lg transition">
+                    <h4 class="font-bold text-lg mb-2 text-white">توسيع نطاق التوظيف</h4>
+                    <p class="text-xs text-text-muted mb-4">بناء إطار عمل قابل للتطوير للتوظيف مكن من النمو من 50 إلى
+                        200 موظف دون فقدان الكفاءة.</p>
+                    <a class="text-primary text-sm font-bold flex items-center" href="#">اقرأ الحالة <span
+                            class="material-icons text-sm mr-1 rtl:rotate-180">arrow_forward</span></a>
+                </div>
+                <div
+                    class="bg-jit-card p-6 rounded-xl border-t-4 border-white/20 shadow hover:shadow-lg hover:border-primary transition">
+                    <h4 class="font-bold text-lg mb-2 text-white">تحول التصنيع</h4>
+                    <p class="text-xs text-text-muted mb-4">ترقية عمليات الموارد البشرية لشركة صناعية، مما أدى إلى قوة
+                        عاملة أكثر سعادة وإنتاجية.</p>
+                    <a class="text-primary text-sm font-bold flex items-center" href="#">اقرأ الحالة <span
+                            class="material-icons text-sm mr-1 rtl:rotate-180">arrow_forward</span></a>
+                </div>
+                <div
+                    class="bg-jit-card p-6 rounded-xl border-t-4 border-white/20 shadow hover:shadow-lg hover:border-primary transition">
+                    <h4 class="font-bold text-lg mb-2 text-white">ثقافة الأداء العالي</h4>
+                    <p class="text-xs text-text-muted mb-4">تنفيذ نظام إدارة أداء جديد ربط بين الأهداف الفردية والأهداف
+                        الاستراتيجية للشركة.</p>
+                    <a class="text-primary text-sm font-bold flex items-center" href="#">اقرأ الحالة <span
+                            class="material-icons text-sm mr-1 rtl:rotate-180">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-gray-900" id="testimonials">
+        <div class="container mx-auto px-4 md:px-12 flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <img alt="Client Portrait" class="rounded-xl shadow-2xl w-full max-w-md mx-auto border-4 border-white/5"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxtfJMnWkBC7QkRZUD6HcqxOXHkA-bIrYiwLJglR_9sNPE-WTyGkbVthtkAeOB8clDfHZmKNJo-YMMxOj2CEi0k2Cjx1sBnLADWDNQo-HNMkS0HjNbTqiSjUPGpbdVsCy2s5NKaixhXL5EZ7GrcpBe3dVHdneARLUDNmyd3Efre1LjUyVeKk7GpNPz0qOA74v-gQyqB4OHpnQsFStgBn_0haLRURyd7KoDWeROaUqwrFXLEJlDs5nXX5n10TiIoDfScxfPUzqBeO8" />
+            </div>
+            <div class="w-full md:w-1/2">
+                <div class="text-primary mb-6">
+                    <span class="material-icons text-4xl">format_quote</span>
+                </div>
+                <div class="flex text-yellow-400 mb-4">
+                    <span class="material-icons text-sm">star</span>
+                    <span class="material-icons text-sm">star</span>
+                    <span class="material-icons text-sm">star</span>
+                    <span class="material-icons text-sm">star</span>
+                    <span class="material-icons text-sm">star</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold leading-normal mb-6 text-white">
+                    "لقد حولت JIT نهج إدارة المواهب لدينا تمامًا. ساعدتنا استراتيجياتهم المخصصة على تقليل معدل دوران
+                    الموظفين بنسبة 35% في السنة الأولى مع تحسين درجات المشاركة بشكل كبير. نهج الخبرة والشراكة صنع كل
+                    الفرق."
+                </h3>
+                <div>
+                    <h4 class="font-bold text-lg text-white">فريدريك هينسلي</h4>
+                    <p class="text-text-muted text-sm">قائد فريق اكتساب المواهب</p>
+                </div>
+                <div class="flex gap-2 mt-8">
+                    <button class="w-3 h-3 rounded-full bg-primary"></button>
+                    <button class="w-3 h-3 rounded-full bg-white/20"></button>
+                    <button class="w-3 h-3 rounded-full bg-white/20"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">خبرة عميقة في <span class="text-primary">مختلف
+                        الصناعات</span></h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="group text-center">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 shadow-md border border-white/5">
+                        <img alt="Tech"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlXCwQ3TSKS3sRKDdcAwpqGs5t-12Am9Dja3AqmqX4JcSe6JXLf1dPVZcuQQeD_XzMkLcywtpNY7Ur9waW8QoDO8fqnuPkQ2KdTvmJNf0w014Gd2fPrg0dOjQ3vzmqRH9Goc2cVdh0jh3-BrpFhm35BRCRjdL5VrcgORdKrjyP1LwXqziHWt02g5qG7h6c90hiDdvd6oynstsx-i7cEy8T4E680D7JqchhaZggxFggeujfF7pDvGOOwV_ezft_lwgW798C5lT5upg" />
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-700">التكنولوجيا والبرمجيات</h4>
+                    <p class="text-xs text-gray-400 mt-1">مهندسو برمجيات، علماء بيانات</p>
+                </div>
+                <div class="group text-center">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 shadow-md border border-white/5">
+                        <img alt="Healthcare"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQkCMfArG-nc_ZrDRSYXB0R5biOKkCSMpFI15rQ0D44s-kFKZM6G5MvjWcSMWYgWldXIAX_8jgc6cj6sI72c67GhCO4ZtPWrI52X460yC6z8TBlBldX8a-WNNTEmpGVW4ILmyVNOCnK9K4U-irYlKwVuyMsdN1QPJVLSlnbnwcsHrXNCVfA5DWvK9e6i-3KXqmCoS4P7yRUMOccGhJuO0Bs_qTo-ppyULzzFV80m6HwUQIIFzcyu3Qu33gqg5YRptXHRvPCJ-2d0" />
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-700">الرعاية الصحية</h4>
+                    <p class="text-xs text-gray-400 mt-1">باحثون سريريون، مدراء</p>
+                </div>
+                <div class="group text-center">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 shadow-md border border-white/5">
+                        <img alt="Finance"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAqa7Tq2HjaYMnV5XqLd-gXGDTpW3mwBXjcwVXVBZgV4rdniQ5s41ukGREtrj9Ypr2fwU2Udz2oQDGTDuY70Cwxo_gRqpEL7vdMejmGTIeKDAb3MnVhEV--XmCl87dL3WJtyhbB3YiXmERVOjw4_a2J1B9J0_Htntjwm6KT-WXMmltijzLHDNkoFM5rGCHlcMkKcB5B3dZJfHDqzOnbkCQ5jo7B9lbjw25USAr8MSvSGp-FYnFsoNBS_w5SWuQ7R0RDJu89-RjPlE" />
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-700">التمويل والبنوك</h4>
+                    <p class="text-xs text-gray-400 mt-1">محللون ماليون، مدراء مخاطر</p>
+                </div>
+                <div class="group text-center">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 shadow-md border border-white/5">
+                        <img alt="Manufacturing"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTtCI57eP-WA6uSZ2648ZpRopvoq4Q35MIEKGYBm5gme28s-6UXzw_FyCBMUCQ-qWfRxgHClfxBournNoMCOqtMCIPFuQgPsZ568d3Mv1rb5oNt_G2RbrsJEUoIMWtCyTUVlwurcksfwptpDcXqbdpCUqZchVwum4oK-nJlHMwxTl7jJypZ_YyK3wzMdwcr03mUaxtQnUwUQlgGmEjC0B7uCqndX6xB9Sw5uSy_1XaStarrKHwE1A2wPe0pqnw5b6ZDJ5tvbjnCMI" />
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-700">التصنيع والهندسة</h4>
+                    <p class="text-xs text-gray-400 mt-1">مهندسون ميكانيكيون، جودة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-jit-dark" id="blog">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4">
+                    <div class="inline-block px-3 py-1 rounded bg-white/10 text-xs font-bold mb-4 text-primary">مركز
+                        المعرفة</div>
+                    <h2 class="text-3xl font-bold mb-6 text-white">مصدرك الموثوق <span class="text-primary">لمعرفة
+                            الموارد البشرية</span></h2>
+                    <div class="rounded-xl overflow-hidden shadow-lg mb-6 border border-white/5">
+                        <img alt="Blog Feature" class="w-full h-48 object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHSu7AJxT4JwW3aKwKUXVDcDxUgnpZYpuZnd7V1tD7DzAi6kXGx14IxxQX5l6CTdY9YqyrkneyhLYFCVQ4_Zcl1XF1tnLrtKRsr17VTGjydMaXsnPfFTVkncsw4uOt_6ImddP2wqhrnrosqlkiHV7j3YomMXyy746PUnWPm0V8Ao4PwS4qMRG0WSKZ4RoN5GcDNFSkfsXNKTTEfW0UIAzkZLyEXYGFRsOCK0nTwnYHkbdcUVZdXzbSktczZ191NG_tHTXFCsNfwQA" />
+                        <div class="p-6 bg-jit-card">
+                            <span class="text-xs text-primary font-bold">12 ديسمبر 2023</span>
+                            <h3 class="text-lg font-bold mt-2 mb-3 text-white">كيف تبني ثقافة تفاعل تدوم؟</h3>
+                            <p class="text-xs text-text-muted mb-4">اكتشف الاستراتيجيات التي تضيف قيمة للأعمال من خلال
+                                التحفيز والاحتفاظ.</p>
+                            <a class="text-sm font-bold underline decoration-primary decoration-2 underline-offset-4 text-white"
+                                href="#">اقرأ المقال</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col justify-center space-y-6">
+                    <div
+                        class="flex gap-4 items-start p-4 bg-jit-card rounded-lg shadow hover:shadow-md transition border border-white/5">
+                        <img alt="Post" class="w-24 h-24 object-cover rounded"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh4yVf31q2w61cb249v6te32y8V8BIxZbKljkWkHZMnwyNV7Kdaor72IVL2S68O9bV5t776K7uM4OJCTbVBD8fodqBGjIbpg_0sTFHOHcXPxVijB2b2oL2MLFCJTBAmqdFkPUdJ_0mrb7iiE__vP2l9lVu2u1bSBzqrLfGvNUB1O4XDSH1KSHaDrXqbV93rMdKqe_NJ-d8N-UbIDSclUytD-u2gZKY4uGstp6lFY15zfwvyc2r6A2B9873QRnwKYU2HwyuU-zMrYI" />
+                        <div>
+                            <div class="flex gap-2 text-xs text-text-muted mb-1">
+                                <span>10 ديسمبر 2023</span> <span>•</span> <span>8 دقائق قراءة</span>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2 text-white">امتثال الموارد البشرية أصبح بسيطًا: حماية عملك
+                            </h4>
+                            <p class="text-xs text-text-muted line-clamp-2">تجنب المشاكل القانونية المكلفة من خلال
+                                سياسات الموارد البشرية الاستباقية والتعليم المستمر والتدقيق الدوري.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex gap-4 items-start p-4 bg-jit-card rounded-lg shadow hover:shadow-md transition border border-white/5">
+                        <img alt="Post" class="w-24 h-24 object-cover rounded"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD57nCdAJH51fGu63vLMndoXmHr821jLtWj31YB2hWtxF3TPTn6pnhLoILQFjOgDta3o6LztP0DiMRDBPw44fHTm26WzTsWX0SQ0WlXULu-DOkyPdJp3ueedSKsGnAmuz62MqTc8j603q7cRZRPD1CD9xlpuSOiIoToEuDB4TSRyL2WfPY3G9BGm95mt-ritnE0UAhjzh0GxAqKXw44vLnLGwvbgg6br6mAxnxFi52pGARHBDLkqE2zX9_vIyh0gAQxVWpdmxB-VM" />
+                        <div>
+                            <div class="flex gap-2 text-xs text-text-muted mb-1">
+                                <span>08 ديسمبر 2023</span> <span>•</span> <span>5 دقائق قراءة</span>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2 text-white">لماذا يحتاج كل عمل إلى شريك استراتيجي للموارد
+                                البشرية</h4>
+                            <p class="text-xs text-text-muted line-clamp-2">فهم كيف يضيف استشارات الموارد البشرية قيمة
+                                تتجاوز المهام الإدارية لتصبح محركًا للنمو.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex gap-4 items-start p-4 bg-jit-card rounded-lg shadow hover:shadow-md transition border border-white/5">
+                        <img alt="Post" class="w-24 h-24 object-cover rounded"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvP-5-3v_KiBbSo3_-8-sUepU-TX2IYY5nX_ttLgzUl_15U7bJ4qnvyXlgCXo9Zgd9vzlRIJSxws4E3IgB-A2BFxZ2drFFDLo1WniK49DTbmzdwb2FslK-N96H48Ov0zYBVCrBIgyPyMraLE2NuXOzavTMIEkKul_x1LicMiovmHxkGHYALFcxrhLS5AEhBV9di3AM3sJy_QsDtEe19lzUI8JI3maMiPAUdL3SG2LUFtf7_5bIP2PRzRiKdNyepnGVQS9Rp1DXlOU" />
+                        <div>
+                            <div class="flex gap-2 text-xs text-text-muted mb-1">
+                                <span>05 ديسمبر 2023</span> <span>•</span> <span>6 دقائق قراءة</span>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2 text-white">قوة البيانات في اتخاذ قرارات الموارد البشرية
+                            </h4>
+                            <p class="text-xs text-text-muted line-clamp-2">انظر كيف يمكن للتحليلات تحسين التوظيف
+                                والأداء والاحتفاظ بالموظفين بشكل كبير.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img alt="Background" class="w-full h-full object-cover grayscale"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMbW5ioowzX2tVJx29Px9U8hCwgp32-WGH09POGZ3a805g_LCzevcw64NB-K-kEDZL7jcOA8XXESYL6904127TSdKgE1ejD5FygDExuJOJNUQUCMcE-TgQ1bxx2zA6ZJxkR3bBxL8XU8XaFNNZJkTLt9AhoN7HV3KEIC2dTXnxooBGAfTpSIJHkW6tUSwtCuwrzUhAqA3JDTQnOW_FInPfIj7Iln0Zudp0B2eRkJh04tM6bpJicP-swcnjfCWWy1cJmTKm4xKY_5w" />
+        </div>
+        <div
+            class="container mx-auto px-4 md:px-12 relative z-10 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-white mb-8 md:mb-0 md:w-2/3">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">هل أنت مستعد <span class="text-primary">لتحويل</span>
+                    مكان عملك؟</h2>
+                <p class="text-gray-400 text-lg">انضم إلى +200 شركة قامت بتحسين وظائف الموارد البشرية لديها مع استشارات
+                    JIT المتخصصة.</p>
+            </div>
+            <div>
+                <a class="bg-primary hover:bg-primary-hover text-black font-bold text-lg py-4 px-10 rounded shadow-xl transition transform hover:scale-105 inline-block"
+                    href="#contact">
+                    ابدأ الآن
+                </a>
+                <p class="text-gray-500 text-xs mt-3 text-center">هل لديك أسئلة؟ <a class="text-primary hover:underline"
+                        href="#">تواصل معنا</a></p>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-jit-dark border-t border-white/10 pt-16 pb-8" id="contact">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <!-- <div
+                            class="bg-primary w-8 h-8 rounded flex items-center justify-center font-bold text-black text-lg">
+                            JIT</div> -->
+                        <img src="favicon.png" height="50px" width="50px">
+                            <span class="text-xl font-bold text-white">الموارد البشرية</span>
+                    </div>
+                    <p class="text-sm text-text-muted mb-6 leading-relaxed">
+                        شريكك الموثوق في إيجاد ورعاية أفضل المواهب لنجاح مستدام للأعمال.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition"
+                            href="#"><span class="material-icons text-sm">facebook</span></a>
+                        <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition"
+                            href="#"><span class="material-icons text-sm">close</span></a>
+                        <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition"
+                            href="#"><span class="material-icons text-sm">work</span></a>
+                        <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition"
+                            href="#"><span class="material-icons text-sm">photo_camera</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white">روابط سريعة</h4>
+                    <ul class="text-sm text-text-muted space-y-3">
+                        <li><a class="hover:text-primary transition" href="#">الرئيسية</a></li>
+                        <li><a class="hover:text-primary transition" href="#services">خدماتنا</a></li>
+                        <li><a class="hover:text-primary transition" href="#">قصص النجاح</a></li>
+                        <li><a class="hover:text-primary transition" href="#">من نحن</a></li>
+                        <li><a class="hover:text-primary transition" href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white">الصناعات</h4>
+                    <ul class="text-sm text-text-muted space-y-3">
+                        <li><a class="hover:text-primary transition" href="#">التكنولوجيا</a></li>
+                        <li><a class="hover:text-primary transition" href="#">الرعاية الصحية</a></li>
+                        <li><a class="hover:text-primary transition" href="#">التمويل</a></li>
+                        <li><a class="hover:text-primary transition" href="#">التصنيع</a></li>
+                        <li><a class="hover:text-primary transition" href="#">البيع بالتجزئة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white">معلومات الاتصال</h4>
+                    <ul class="text-sm text-text-muted space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons text-primary text-sm mt-1">phone</span>
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-gray-400">اتصل بنا</span>
+                                <span class="font-semibold text-white dir-ltr">966-11-234-5678+</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons text-primary text-sm mt-1">email</span>
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-gray-400">البريد
+                                    الإلكتروني</span>
+                                <span class="font-semibold text-white">hello@jit-hr.com</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons text-primary text-sm mt-1">location_on</span>
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-gray-400">العنوان</span>
+                                <span class="font-semibold text-white">طريق الملك فهد، العليا، الرياض</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-text-muted">
+                <p>© 2023 JIT. جميع الحقوق محفوظة.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a class="hover:text-primary" href="#">سياسة الخصوصية</a>
+                    <a class="hover:text-primary" href="#">شروط الخدمة</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
